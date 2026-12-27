@@ -1,6 +1,6 @@
 clear;
 clc;
-addpath('utilities');
+addpath('../utilities');
 
 %% Parte A - Equazioni scalari
 %% A1. La boa: Newton e Secanti

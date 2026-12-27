@@ -1,5 +1,6 @@
 clear;
 clc;
+addpath('../utilities');
 
 %% ES1. Quando il MEG si ferma
 

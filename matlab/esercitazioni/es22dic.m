@@ -1,5 +1,5 @@
 clear; clc;
-addpath("utilities/");
+addpath("../utilities");
 
 %% ES1. Metodo del gradiente
 
