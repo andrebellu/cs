@@ -1,6 +1,6 @@
 function [z,k,res,ERR]=newton(fun,dfun,x0,tol,kmax)
 %NEWTON Trova uno zero di una funzione.
-%   z=newton(fun,dfun,x0,tol,kmax) approssima lo
+%   [z, k, res, ERR]=newton(fun,dfun,x0,tol,kmax) approssima lo
 %   zero della funzione definita nella function
 %   FUN, continua e derivabile, usando il metodo di
 %   Newton e partendo da X0. FUN e la sua derivata
