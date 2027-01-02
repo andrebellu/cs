@@ -2,6 +2,63 @@ clear;
 clc;
 addpath('../utilities');
 
+%% ES1
+f = @(x, y) 0.3 * x - 0.05 * x.^2 - 0.03 * atan(x) .* y;
+g = @(x, y) 0.2 * x - 0.04 * y.^2 + 0.2 * x .* atan(y);
+
+D = [-5, 10, -10, 10]; 
+
+figure(1); clf
+fimplicit(f, D, 'w', 'LineWidth', 1.5); hold on; grid on
+fimplicit(g, D, 'r', 'LineWidth', 1.5)
+xlabel('x'); ylabel('y')
+title('Curve f(x,y) = 0 e g(x,y) = 0')
+legend('f(x,y) = 0', 'g(x,y) = 0', 'Location', 'southeast')
+
+% 4.7  7.57
+% 0     0
+% 6.2  -1.36
+
+% Newton per sistemi per approssimare i pt di equilibrio
+% Mi serve la function handle vettore
+syms x y
+
+Fs = [0.3*x - 0.05*x^2 - 0.03*atan(x)*y ;
+      0.2*x - 0.04*y^2 + 0.2*x*atan(y)];
+
+% Ho bisogno anche della Jacobiana
+jF = jacobian(Fs, [x, y]);
+
+F  = matlabFunction(Fs, 'Vars', {[x; y]});
+JF = matlabFunction(jF, 'Vars', {[x; y]});
+
+tol = 1e-6;  kmax = 100;
+
+% per X0 prendo dei numeri vicino ai pt di eq letti dal grafico e creo una
+% matrice
+
+X0 = [4.6, 0.1, 6.3;     % x
+      7.5, 0.1, -1.2];   % y
+
+for i = 1:size(X0, 2)
+    x0 = X0(:, i);
+    [zero,k,res,ERR]=newtonsys(F, JF, x0, tol, kmax);
+    plot(zero(1), zero(2), 'yo', 'MarkerFaceColor', 'y', 'MarkerSize', 9, ...
+       'HandleVisibility', 'off')
+    text(zero(1)+0.3, zero(2)+0.6, sprintf('(%.2f, %.2f)', zero(1), zero(2)))
+    
+    fprintf('x0 = (%5.2f, %5.2f) | z = (%10.6f, %10.6f) | k = %3d | residuo = %8.1e | det = %8.1e\n', ...
+        x0(1), x0(2), zero(1), zero(2), k, res, det(JF(zero)))
+end
+
+% Le radici sono 3. 
+% Newton impiega 3 e 4 iterazioni per le due radici
+% con det(JF) ~= 0: sono semplici e l'ordine e' 2.
+
+% Per (0,0) ne servono 19: det(JF) = 0, la radice e' multipla e
+% l'ordine scende a 1.
+% I risultati sono in accordo con la teoria.
+
 %% ES2
 g  = @(x) sin(2*pi*x.^2);
 xn = linspace(0, 1, 5);        % 5 nodi
